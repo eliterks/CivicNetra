@@ -9,8 +9,6 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { SignInButton, useUser } from "@clerk/clerk-react";
-import { Authenticated, Unauthenticated } from "convex/react";
 import {
   ArrowRight,
   MapPin,
@@ -22,7 +20,6 @@ import {
   Shield,
   Zap,
 } from "lucide-react";
-import { useNavigate } from "react-router";
 
 const FEATURES = [
   {
@@ -85,9 +82,6 @@ const TESTIMONIALS = [
 ];
 
 function App() {
-  const { user, isLoaded: isUserLoaded } = useUser();
-  const navigate = useNavigate();
-
   return (
     <div className="min-h-screen flex flex-col bg-[#FBFBFD]">
       <Navbar />
@@ -97,50 +91,28 @@ function App() {
           <div className="relative flex flex-col items-center text-center space-y-6 pb-24">
             <div className="absolute inset-x-0 -top-24 -bottom-24 bg-gradient-to-b from-[#FBFBFD] via-white to-[#FBFBFD] opacity-80 blur-3xl -z-10" />
             <div className="inline-flex items-center gap-2 rounded-[20px] bg-[#0066CC]/10 px-4 py-2">
-              <Zap className="h-4 w-4 text-[#0066CC]" />
-              <span className="text-sm font-medium text-[#0066CC]">
-                AI-Powered Road Health Platform
-              </span>
-            </div>
-            <h1 className="text-6xl font-semibold text-[#1D1D1F] tracking-tight max-w-[900px] leading-[1.1]">
-              CivicNetra
-            </h1>
-            <p className="text-2xl text-[#86868B] max-w-[700px] leading-relaxed font-medium">
-              Predictive Road Health Platform
-            </p>
-            <p className="text-xl text-[#86868B] max-w-[800px] leading-relaxed">
-              Leverage AI and citizen engagement to predict, report, and
-              visualize pothole formation across Indian roads. Help
-              municipalities prioritize repairs and commuters navigate safer
-              routes.
-            </p>
+              <h1 className="text-6xl font-semibold text-[#1D1D1F] tracking-tight max-w-[900px] leading-[1.1]">
+                CivicNetra
+              </h1>
+              <p className="text-2xl text-[#86868B] max-w-[700px] leading-relaxed font-medium">
+                Predictive Road Health Platform
+              </p>
+              <p className="text-xl text-[#86868B] max-w-[800px] leading-relaxed">
+                Leverage AI and citizen engagement to predict, report, and
+                visualize pothole formation across Indian roads. Help
+                municipalities prioritize repairs and commuters navigate safer
+                routes.
+              </p>
 
-            {!isUserLoaded ? (
-              <div className="flex gap-4 pt-4">
-                <div className="h-12 px-8 w-[145px] rounded-[14px] bg-gray-200 animate-pulse"></div>
-              </div>
-            ) : (
               <div className="flex items-center gap-5 pt-4">
-                <Unauthenticated>
-                  <SignInButton mode="modal">
-                    <Button className="h-12 px-8 text-base rounded-[14px] bg-[#0066CC] hover:bg-[#0077ED] text-white shadow-sm transition-all">
-                      Start Reporting Potholes
-                    </Button>
-                  </SignInButton>
-                </Unauthenticated>
-                <Authenticated>
-                  <Button
-                    onClick={() => navigate("/dashboard")}
-                    className="h-12 px-8 text-base rounded-[14px] bg-[#0066CC] hover:bg-[#0077ED] text-white shadow-sm transition-all"
-                  >
-                    Open Dashboard
-                  </Button>
-                </Authenticated>
-                <Button className="h-12 px-8 text-base rounded-[14px] border border-[#0066CC] text-[#0066CC] hover:bg-[#0066CC]/5 transition-all">
+                <Button className="h-12 px-8 text-base rounded-[14px] bg-[#0066CC] hover:bg-[#0077ED] text-white shadow-sm transition-all">
                   View Live Map
                 </Button>
+                <Button className="h-12 px-8 text-base rounded-[14px] border border-[#0066CC] text-[#0066CC] hover:bg-[#0066CC]/5 transition-all">
+                  Municipal Portal
+                </Button>
               </div>
-            )}
+            </div>
           </div>
 
           {/* Features Grid */}
@@ -317,24 +289,10 @@ function App() {
                 to build better infrastructure.
               </p>
               <div className="flex items-center justify-center gap-5 flex-wrap">
-                <Unauthenticated>
-                  <SignInButton mode="modal">
-                    <Button
-                      variant="default"
-                      className="h-12 px-8 text-base rounded-[14px] bg-white text-[#0066CC] hover:bg-white/90 transition-all"
-                    >
-                      Start Reporting
-                    </Button>
-                  </SignInButton>
-                </Unauthenticated>
-                <Authenticated>
-                  <Button
-                    onClick={() => navigate("/dashboard")}
-                    className="h-12 px-8 text-base rounded-[14px] bg-white text-[#0066CC] hover:bg-white/90 transition-all"
-                  >
-                    Open Dashboard
-                  </Button>
-                </Authenticated>
+                <Button className="h-12 px-8 text-base rounded-[14px] border-white/20 text-white hover:bg-white/10 group transition-all">
+                  View Live Map
+                  <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
+                </Button>
                 <Button className="h-12 px-8 text-base rounded-[14px] border-white/20 text-white hover:bg-white/10 group transition-all">
                   View Live Map
                   <ArrowRight className="ml-2 h-4 w-4 group-hover:translate-x-0.5 transition-transform" />
