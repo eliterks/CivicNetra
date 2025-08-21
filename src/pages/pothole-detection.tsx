@@ -30,7 +30,8 @@ export default function PotholeDetection() {
     const formData = new FormData();
     formData.append("file", file);
     try {
-      const res = await fetch("http://localhost:8000/predict/", {
+      const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+      const res = await fetch(`${apiUrl}/predict/`, {
         method: "POST",
         body: formData,
       });
