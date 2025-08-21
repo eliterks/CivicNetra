@@ -6,13 +6,20 @@ import os
 
 app = FastAPI()
 
-# Allow CORS for frontend
+# List of allowed origins (your frontend URL)
+# Use ["*"] to allow all origins during development, but be more specific in production
+origins = [
+    "https://civicnetra.netlify.app/", # Your frontend URL
+    "http://localhost:3000", # If you're still testing locally
+    "http://localhost:5173", # Common Vite port
+]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["*"], # Allows all methods (GET, POST, etc.)
+    allow_headers=["*"], # Allows all headers
 )
 
 CLIENT = InferenceHTTPClient(
