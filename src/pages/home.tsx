@@ -64,7 +64,7 @@ const FEATURES = [
 const TESTIMONIALS = [
   {
     content:
-      "CivicNetra has revolutionized how we manage road maintenance. The predictive analytics help us allocate resources more efficiently and prevent major road damage.",
+      "SafePath has revolutionized how we manage road maintenance. The predictive analytics help us allocate resources more efficiently and prevent major road damage.",
     author: "Rajesh Kumar",
     role: "Municipal Engineer",
     company: "Bangalore Municipal Corporation",
@@ -73,7 +73,7 @@ const TESTIMONIALS = [
   },
   {
     content:
-      "As a daily commuter, CivicNetra's route planning has saved me countless hours and vehicle damage. The gamified reporting system makes contributing to road safety fun and rewarding.",
+      "As a daily commuter, SafePath's route planning has saved me countless hours and vehicle damage. The gamified reporting system makes contributing to road safety fun and rewarding.",
     author: "Priya Sharma",
     role: "Software Developer",
     company: "Tech Mahindra",

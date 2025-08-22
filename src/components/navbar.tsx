@@ -9,7 +9,7 @@ export function Navbar() {
           <Link to="/" className="flex items-center space-x-2">
             <MapPin className="h-5 w-5 text-[#0066CC]" />
             <span className="text-base font-medium text-[#1D1D1F]">
-              CivicNetra
+              SafePath
             </span>
           </Link>
           <div className="flex-1"></div>
