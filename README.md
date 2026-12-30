@@ -4,7 +4,7 @@ A modern SaaS template built with Vite for lightning-fast frontend development, 
 
 ## Overview
 
-This template provides a complete foundation for building a SaaS application with:
+This template provides a complete foundation for building the SaaS application with:
 
 - **Vite** - Modern frontend tooling with instant HMR and optimized builds
 - **Clerk** - Secure authentication and user management
